@@ -9,3 +9,10 @@ Type=notify
 RemainAfterExit=false
 ExecStart=/usr/libexec/sdwdate-gui/sdwdate-gui-qubes-proxy
 StandardInput=socket
+
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+LockPersonality=true
+SystemCallFilter=~memfd_create
+NoExecPaths=/run /tmp /var/tmp /dev/shm /dev
+NoNewPrivileges=yes

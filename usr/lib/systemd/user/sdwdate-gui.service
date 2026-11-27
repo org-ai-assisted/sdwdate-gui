@@ -9,3 +9,11 @@ Type=oneshot
 ExecCondition=/usr/libexec/helper-scripts/has_netvm_on_qubes
 ExecStart=/usr/bin/sdwdate-gui
 RemainAfterExit=true
+
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+LockPersonality=true
+SystemCallFilter=~memfd_create
+SystemCallErrorNumber=EPERM
+NoExecPaths=/tmp /var/tmp /dev/shm
+NoNewPrivileges=yes

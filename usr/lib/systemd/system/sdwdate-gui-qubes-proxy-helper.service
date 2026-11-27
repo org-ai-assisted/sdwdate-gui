@@ -9,5 +9,12 @@ Type=exec
 RemainAfterExit=true
 ExecStart=/usr/libexec/sdwdate-gui/sdwdate-gui-qubes-proxy-helper
 
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+LockPersonality=true
+SystemCallFilter=~memfd_create
+NoExecPaths=/run /tmp /var/tmp /dev/shm /dev
+NoNewPrivileges=yes
+
 [Install]
 WantedBy=multi-user.target
