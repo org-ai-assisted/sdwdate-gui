@@ -49,6 +49,8 @@ connect_check_rslt="$(
   ## point, preventing some data from reaching the server.
   qrexec-client-vm "${target_vm}" sdwdate-gui.ConnectCheck <<< "" 2>/dev/null
 )" || connect_check_rslt='q'
+## No retry on a qrexec failure, by design: retrying repeats qrexec calls. Do
+## not add a retry loop here.
 
 if [ "${connect_check_rslt}" != 'y' ]; then
   ## Drop a flag file to let sdwdate-gui-client know that the server will
