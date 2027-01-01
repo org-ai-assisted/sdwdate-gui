@@ -150,7 +150,10 @@ GlobalData.tor_control_panel_installed = os.path.exists(
     "/usr/bin/tor-control-panel"
 )
 if GlobalData.tor_control_panel_installed:
-    from tor_control_panel import tor_status
+    from tor_control_panel.tor_control_panel_lib import (
+        TcplTorConfInfo,
+        tcpl_parse_torrc,
+    )
 
 
 def running_in_qubes_os() -> bool:
@@ -445,11 +448,19 @@ async def tor_status_changed() -> None:
     """
 
     if not GlobalData.tor_control_panel_installed:
-        ## tor_status() unavailable.
+        ## tcpl_parse_torrc() unavailable.
         return
 
     try:
-        tor_is_enabled: bool = tor_status.tor_status() == "tor_enabled"
+        ## Tor is enabled by default: like Tor Control Panel, treat it as
+        ## disabled only if the file is valid and says so. The user may delete
+        ## the file.
+        tor_conf_info: TcplTorConfInfo | str = tcpl_parse_torrc()
+        tor_is_enabled: bool = True
+        if isinstance(tor_conf_info, TcplTorConfInfo):
+            tor_is_enabled = tor_conf_info.network_enabled is not False
+        else:
+            logging.warning("%s", tor_conf_info)
         tor_is_running: bool = os.path.exists(GlobalData.tor_running_path)
     except Exception as e:
         logging.error("Unexpected error", exc_info=e)
