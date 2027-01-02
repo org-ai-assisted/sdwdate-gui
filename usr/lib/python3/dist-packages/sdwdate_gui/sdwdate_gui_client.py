@@ -150,6 +150,7 @@ GlobalData.tor_control_panel_installed = os.path.exists(
     "/usr/bin/tor-control-panel"
 )
 if GlobalData.tor_control_panel_installed:
+    ## https://github.com/Kicksecure/sdwdate-gui/issues/7
     from tor_control_panel.tor_control_panel_lib import (
         TcplTorConfInfo,
         tcpl_parse_torrc,
