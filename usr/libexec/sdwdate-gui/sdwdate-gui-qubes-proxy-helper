@@ -21,7 +21,7 @@ shopt -s inherit_errexit
 shopt -s shift_verbose
 export LC_ALL=C
 
-# shellcheck source=../../../helper-scripts/usr/libexec/helper-scripts/light_sleep.bsh
+# shellcheck source=../../../../helper-scripts/usr/libexec/helper-scripts/light_sleep.bsh
 source "${HELPER_SCRIPTS_PATH:-}/usr/libexec/helper-scripts/light_sleep.bsh"
 
 exithandler() {
@@ -31,6 +31,9 @@ exithandler() {
   fi
 }
 trap exithandler EXIT
+
+## sdwdate-gui.ConnectCheck reports the server as disabled while this exists.
+safe-rm --force -- /run/sdwdate-gui-qubes-proxy-helper-failed
 
 qubes_server_permitted="$(/usr/libexec/sdwdate-gui/sdwdate-gui-config-read 'run_server_in_qubes')" || exit 1
 default_user="$(qubesdb-read /default-user)" || exit 1

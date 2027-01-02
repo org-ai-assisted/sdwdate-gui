@@ -15,5 +15,11 @@ SystemCallArchitectures=native
 LockPersonality=true
 SystemCallFilter=~memfd_create
 SystemCallErrorNumber=EPERM
+## NoExecPaths is a MOUNT-NAMESPACE directive: in this `systemd --user` unit it
+## applies only via systemd's implicitly-enabled PrivateUsers=self, which needs
+## unprivileged userns -- available on Kicksecure, silently skipped (not a failure)
+## if a guest ever restricts it. The seccomp/prctl directives (MDWE,
+## SystemCallFilter, LockPersonality, NoNewPrivileges) are userns-independent.
+## See developer-meta-files agents/systemd-wx-hardening.md.
 NoExecPaths=/tmp /var/tmp /dev/shm
 NoNewPrivileges=yes
